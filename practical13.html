@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Bloom | Products & Services</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #302d2a;
+    background: linear-gradient(135deg, #fff7f0, #f1e8f8, #e8f3ef);
+}
+
+.page {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden;
+    border: 1px solid #e8dcd4;
+    border-radius: 24px;
+    background: #fffdf9;
+    box-shadow: 0 12px 35px rgba(73, 51, 43, 0.12);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 5%;
+    border-bottom: 1px solid #eee3dc;
+}
+
+.logo {
+    color: #754d5c;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #b47b67;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: #5c514b;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #b47b67;
+}
+
+/* Compact hero section */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    align-items: center;
+    gap: 25px;
+    padding: 28px 5%;
+    background: linear-gradient(110deg, #f9e9e2, #f5eaf5 55%, #e8f1e9);
+}
+
+.hero-text {
+    min-width: 0;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 7px 12px;
+    border: 1px solid #d8b9b0;
+    border-radius: 25px;
+    color: #805b62;
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    margin: 0 0 12px;
+    color: #48363d;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 3.5vw, 44px);
+    line-height: 1.12;
+}
+
+.hero h1 span {
+    color: #b47b67;
+    font-style: italic;
+}
+
+.hero p {
+    max-width: 420px;
+    margin: 0 0 18px;
+    color: #6d5d5c;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 11px 19px;
+    border: 2px solid #754d5c;
+    border-radius: 25px;
+    color: white;
+    background: #754d5c;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.hero-button:hover {
+    color: #754d5c;
+    background: transparent;
+}
+
+.hero-photo {
+    display: block;
+    width: 100%;
+    height: 250px;
+    border: 5px solid rgba(255, 255, 255, 0.8);
+    border-radius: 35% 35% 18px 18px;
+    object-fit: cover;
+}
+
+/* Products */
+.section {
+    padding: 32px 5%;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-label {
+    margin-bottom: 7px;
+    color: #b47b67;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: #493941;
+    font-family: Georgia, serif;
+    font-size: 30px;
+}
+
+.section-heading p {
+    margin: 7px 0 0;
+    color: #84746e;
+    font-size: 14px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    overflow: hidden;
+    border: 1px solid #eee2db;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 6px 18px rgba(79, 56, 47, 0.07);
+}
+
+.product-card img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 17px;
+}
+
+.product-type {
+    color: #a2766c;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.product-info h3 {
+    margin: 8px 0;
+    color: #493941;
+    font-family: Georgia, serif;
+    font-size: 21px;
+}
+
+.product-info p {
+    margin: 0 0 14px;
+    color: #796d67;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #f0e7e1;
+}
+
+.price {
+    color: #754d5c;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.tag {
+    padding: 6px 10px;
+    border-radius: 20px;
+    color: #6d6557;
+    background: #f4eee3;
+    font-size: 11px;
+}
+
+/* Services */
+.services {
+    background: #f7f1ed;
+    border-top: 1px solid #eee3dc;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.service-card {
+    padding: 22px;
+    border: 1px solid #e8d8d1;
+    border-radius: 18px;
+    background: #fffdf9;
+}
+
+.service-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 14px;
+    border: 1px solid #e4c9c0;
+    border-radius: 15px;
+    background: #f8e8e2;
+    font-size: 23px;
+}
+
+.service-card h3 {
+    margin: 0 0 9px;
+    color: #493941;
+    font-family: Georgia, serif;
+    font-size: 21px;
+}
+
+.service-card p {
+    margin: 0;
+    color: #796d67;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+footer {
+    padding: 20px 5%;
+    color: #f9eee9;
+    background: #493941;
+    text-align: center;
+}
+
+footer h3 {
+    margin: 0 0 7px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+}
+
+footer p {
+    margin: 0;
+    color: #e6d6d1;
+    font-size: 12px;
+}
+
+/* Responsive layout */
+@media (max-width: 750px) {
+    body {
+        padding: 10px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 16px;
+    }
+
+    .hero-photo {
+        height: 210px;
+    }
+
+    .product-grid,
+    .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-photo {
+        height: 220px;
+    }
+
+    .product-grid,
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+    <header>
+        <div class="logo">MAISON <span>BLOOM</span></div>
+        <nav>
+            <a href="#products">Products</a>
+            <a href="#services">Services</a>
+            <a href="#about">About Us</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <div class="eyebrow">Thoughtful finds for everyday living</div>
+            <h1>Make room for <span>beautiful</span> things.</h1>
+            <p>
+                Discover lifestyle essentials, cozy home details, and everyday
+                accessories chosen to make ordinary moments feel special.
+            </p>
+            <a class="hero-button" href="#products">Explore the collection</a>
+        </div>
+
+        <img class="hero-photo"
+             src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85"
+             alt="Warm and stylish living room with elegant furniture and decor">
+    </section>
+
+    <section class="section" id="products">
+        <div class="section-heading">
+            <div class="section-label">The collection</div>
+            <h2>Little things, lovely living</h2>
+            <p>Fresh favorites chosen to bring comfort, color, and character.</p>
+        </div>
+
+        <div class="product-grid">
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85"
+                     alt="Reusable water bottle">
+                <div class="product-info">
+                    <div class="product-type">Everyday essentials</div>
+                    <h3>Hydration Bottle</h3>
+                    <p>A reusable bottle for workdays, walks, and weekend adventures.</p>
+                    <div class="product-bottom">
+                        <span class="price">₹799</span>
+                        <span class="tag">Best seller</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=900&q=85"
+                     alt="Candle and home fragrance arrangement">
+                <div class="product-info">
+                    <div class="product-type">Home fragrance</div>
+                    <h3>Calm Candle</h3>
+                    <p>A softly scented candle for slow evenings and peaceful spaces.</p>
+                    <div class="product-bottom">
+                        <span class="price">₹599</span>
+                        <span class="tag">Cozy pick</span>
+                    </div>
+                </div>
+            </article>
+            
+<article class="product-card">
+                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=85"
+                     alt="Elegant everyday footwear">
+                <div class="product-info">
+                    <div class="product-type">Style essentials</div>
+                    <h3>Everyday Flats</h3>
+                    <p>Easy-to-style footwear that brings comfort to your daily routine.</p>
+                    <div class="product-bottom">
+                        <span class="price">₹1,499</span>
+                        <span class="tag">New arrival</span>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=85"
+                     alt="Skincare bottles in a bright setting">
+                <div class="product-info">
+                    <div class="product-type">Self-care</div>
+                    <h3>Daily Glow Set</h3>
+                    <p>A simple self-care set to make your morning routine feel special.</p>
+                    <div class="product-bottom">
+                        <span class="price">₹1,199</span>
+                        <span class="tag">Daily favorite</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="section services" id="services">
+        <div class="section-heading">
+            <div class="section-label">Made easier for you</div>
+            <h2>Our thoughtful services</h2>
+            <p>Little extras that make choosing and enjoying your finds easier.</p>
+        </div>
+
+        <div class="service-grid">
+            <article class="service-card">
+                <div class="service-icon">🎁</div>
+                <h3>Gift Wrapping</h3>
+                <p>Beautiful wrapping and a handwritten message to make every present feel personal.</p>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">🏡</div>
+                <h3>Home Styling</h3>
+                <p>Simple suggestions for pairing colors, textures, and decor in your space.</p>
+            </article>
+
+            
+        </div>
+    </section>
+
+    <footer id="about">
+        <h3>MAISON BLOOM</h3>
+        <p>Products for living well • Services with care • A little beauty in every day</p>
+    </footer>
+
+</div>
+</body>
+</html>
+

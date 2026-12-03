@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 1 - Motion Studio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #26352f;
+      background: #f4f7f2;
+    }
+    .page {
+      width: min(1100px, 94%);
+      margin: auto;
+    }
+    header {
+      padding: 28px;
+      margin: 24px 0;
+      color: white;
+      background: linear-gradient(120deg, #245b46, #76a77b);
+      border-radius: 18px;
+      animation: appear 1s ease-out;
+    }
+    header h1 { margin: 0 0 10px; font-size: 2.2rem; }
+    header p { margin: 0; line-height: 1.6; }
+    h2 { color: #245b46; margin-top: 28px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      overflow: hidden;
+      background: white;
+      border: 1px solid #dbe5db;
+      border-radius: 14px;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 12px 24px #233c2b22;
+    }
+    .card img {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .card:hover img { transform: scale(1.06); }
+    .card-content { padding: 16px; }
+    .card h3 { margin: 0 0 8px; color: #245b46; }
+    .card p { line-height: 1.5; margin: 0 0 14px; }
+    .button {
+      display: inline-block;
+      padding: 10px 16px;
+      color: white;
+      background: #286348;
+      border: 0;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: background .25s ease, transform .25s ease;
+    }
+    .button:hover {
+      background: #173e2c;
+      transform: scale(1.05);
+    }
+    .feature {
+      margin: 24px 0;
+      padding: 20px;
+      background: #e4efdf;
+      border-left: 5px solid #54845a;
+      border-radius: 10px;
+      animation: slideIn .8s ease-out;
+    }
+    .feature p { line-height: 1.6; margin-bottom: 0; }
+    footer {
+      padding: 18px 0;
+      margin-top: 25px;
+      border-top: 1px solid #cbd9c9;
+      color: #4b6652;
+    }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @media (max-width: 750px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      header h1 { font-size: 1.8rem; }
+    }
+    @media (max-width: 500px) {
+      .grid { grid-template-columns: 1fr; }
+      header { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: white; font-size: 10pt; }
+      .page { width: 100%; max-width: none; }
+      header { padding: 14px; margin: 0 0 12px; }
+      header h1 { font-size: 22px; }
+      h2 { font-size: 16px; margin: 12px 0; }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .card { break-inside: avoid; }
+      .card img { height: 90px; }
+      .card-content { padding: 8px; }
+      .card p { font-size: 9pt; }
+      .button { padding: 6px 9px; }
+      .feature { margin: 12px 0; padding: 12px; }
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p>WEB DESIGN · CSS MOTION</p>
+      <h1>Motion Studio</h1>
+      <p>Explore how transforms, transitions and keyframe animations can make a webpage feel lively and responsive.</p>
+    </header>
+
+    <h2>Interactive Image Cards</h2>
+    <section class="grid">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=85" alt="Decorative green plant">
+        <div class="card-content">
+          <h3>Image Scale</h3>
+          <p>The image smoothly enlarges when the pointer moves over the card. This uses the CSS transform scale() function.</p>
+          <a class="button" href="#details">Explore</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=85" alt="Green foliage in natural light">
+        <div class="card-content">
+          <h3>Card Lift</h3>
+          <p>The card moves upward on hover using translateY(). The transition makes the movement gradual.</p>
+          <a class="button" href="#details">Explore</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=85" alt="Small potted succulent">
+        <div class="card-content">
+          <h3>Button Motion</h3>
+          <p>The button changes its background and gently grows on hover, providing a clear interaction cue.</p>
+          <a class="button" href="#details">Explore</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="feature" id="details">
+      <h2>Keyframe Animation</h2>
+      <p>The page heading enters with a fade-and-slide effect. The information panel also slides into view using a named @keyframes animation. Transforms change position or scale, while transitions animate changes between two states.</p>
+    </section>
+
+    <footer>Motion Studio · CSS transforms, transitions and animations</footer>
+  </main>
+</body>
+</html>

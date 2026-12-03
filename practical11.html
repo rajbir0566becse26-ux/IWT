@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative CSS Studio</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Internal CSS -->
+    <style>
+        body {
+            margin: 0;
+            background-color: #f6f3ff;
+            font-family: Arial, sans-serif;
+            color: #30264a;
+        }
+
+        h2 {
+            color: #5537a5;
+            font-size: 25px;
+            margin: 0 0 12px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 8px 0;
+            text-align: justify;
+        }
+
+        .section {
+            background-color: white;
+            padding: 25px 4%;
+            width: 100%;
+            border-bottom: 1px solid #e8e0f8;
+        }
+
+        .highlight {
+            color: #d9468b;
+            font-weight: bold;
+        }
+
+        .image-row {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin: 18px 0;
+        }
+
+        .image-row img {
+            width: 220px;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .image-row .text {
+            flex: 1;
+        }
+
+        .image-row h3 {
+            color: #5537a5;
+            margin: 0 0 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #d9cfee;
+            padding: 12px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        th {
+            background-color: #e9e1ff;
+            color: #5537a5;
+        }
+
+        ul {
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .footer {
+            background-color: #39236e;
+            color: white;
+            padding: 22px 4%;
+            text-align: center;
+        }
+
+        .footer p {
+            text-align: center;
+            color: #e9e1ff;
+        }
+        @media print{
+            img{
+                max-width: 100%;
+                height: auto;
+                object-fit: contain;
+            }
+            .image-row img{
+                width:220px;
+                height: 145px;
+                object-fit: contain;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Inline CSS -->
+    <header style="background-color: #5537a5;
+                   color: white;
+                   padding: 25px 4%;
+                   width: 100%;
+                   display: flex;
+                   align-items: center;
+                   justify-content: space-between;
+                   flex-wrap: wrap;">
+
+        <div>
+            <h1 style="font-size: 30px; margin: 0;">
+                Creative CSS Studio
+            </h1>
+
+            <p style="color: #e9e1ff; margin: 8px 0 0;">
+                Discover the art of designing beautiful webpages
+            </p>
+        </div>
+
+        <p style="color: white; font-weight: bold;">
+           
+        </p>
+    </header>
+
+    <main>
+
+        <!-- Introduction -->
+        <section class="section">
+            <div class="image-row">
+                <img
+                    src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=500&q=80"
+                    alt="Laptop used for web development">
+
+                <div class="text">
+                    <h2>Welcome to the World of CSS</h2>
+
+                    <p>
+                        Every beautiful webpage begins with a creative idea.
+                        CSS transforms simple HTML elements into attractive,
+                        organized, and visually engaging digital experiences.
+                        It allows developers to control colors, backgrounds,
+                        spacing, borders, and typography.
+                    </p>
+
+                    <p>
+                        Just as an artist uses colors and shapes to create
+                        a painting, a web developer uses CSS to design
+                        attractive and meaningful webpages.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Introduction to CSS -->
+        <section class="section">
+            <h2>What is CSS?</h2>
+
+            <p>
+                CSS stands for Cascading Style Sheets. It is a stylesheet
+                language used to describe the presentation of HTML documents.
+                HTML provides the structure of a webpage, while CSS controls
+                its appearance. 
+
+            
+        </section>
+
+        <!-- Types of CSS -->
+        <section class="section">
+            <h2>Three Ways to Apply CSS</h2>
+
+            <div class="image-row">
+                <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=80"
+                    alt="Web development and creative collaboration">
+
+                <div class="text">
+                    <h3>Inline, Internal and External CSS</h3>
+
+                    <p>
+                        Inline CSS is written inside the style attribute
+                        of an HTML element. Internal CSS is written inside
+                        the style tag in the head section. External CSS is
+                        written in a separate stylesheet and linked to HTML.
+                    </p>
+
+                    <p>
+                        External CSS is especially useful because the same
+                        stylesheet can be used to style multiple webpages.
+                    </p>
+                </div>
+            </div>
+
+            <table>
+                <tr>
+                    <th>CSS Type</th>
+                    <th>Where It Is Written</th>
+                    <th>Example</th>
+                </tr>
+
+                <tr>
+                    <td>Inline CSS</td>
+                    <td>Inside the style attribute of an HTML element.</td>
+                    <td>style="color: purple;"</td>
+                </tr>
+
+                <tr>
+                    <td>Internal CSS</td>
+                    <td>Inside the style tag in the head section.</td>
+                    <td>h2 { color: purple; }</td>
+                </tr>
+
+                <tr>
+                    <td>External CSS</td>
+                    <td>Inside a separate CSS file linked to HTML.</td>
+                    <td>style.css</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Selectors -->
+        <section class="section">
+            <h2>CSS Selectors</h2>
+
+            <p>
+                CSS selectors identify the HTML elements to which styles
+                should be applied. They help developers control the
+                appearance of individual elements or groups of elements.
+                
+            </p>
+
+            <div class="image-row">
+                <img
+                    src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=500&q=80"
+                    alt="Notebook and writing tools">
+
+                <div class="text">
+                    <h3>Types of Selectors</h3>
+
+                    <p>
+                        The element selector selects elements using their
+                        tag name. The class selector selects elements
+                        using a class name, while the ID selector targets
+                        an element with a unique ID.
+                    </p>
+
+                    <p>
+                        These selectors make it easier to apply consistent
+                        styles and maintain the design of a webpage.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Colors and Typography -->
+        <section class="section">
+            <h2>Colors, Units and Typography</h2>
+
+            <p>
+                CSS supports different color formats, including color names,
+                hexadecimal values, and RGB values. Colors help create
+                visual contrast and communicate the purpose of different
+                elements on a webpage.
+            </p>
+
+            <p>
+                Units such as pixels, percentages, em, and rem are used
+                to define the sizes of text and elements. Typography
+                includes font family, font size, font weight, and line
+                height. 
+            </p>
+
+            <div class="image-row">
+                <img
+                    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=500&q=80"
+                    alt="Team collaborating on a digital project">
+
+                <div class="text">
+                    <h3>Basic Text Styling</h3>
+
+                    <p>
+                        <span class="highlight">Text styling</span>
+                        allows developers to change the appearance of
+                        written content. Properties such as text-align,
+                        text-decoration, text-transform, and font-style
+                        help create attractive and readable text.
+                    </p>
+
+                    <p>
+                        The following example demonstrates how CSS
+                        properties can be combined to style text.
+                    </p>
+                </div>
+            </div>
+
+            <div class="demo-box">
+                <h3 id="demo-title">The Beauty of Typography</h3>
+
+                <p>
+                    This paragraph demonstrates different font sizes,
+                    line spacing, text alignment, and letter spacing.
+                    Good typography makes information easy to understand.
+                </p>
+
+                <p class="highlight">
+                    Creativity begins with a single line of code.
+                </p>
+            </div>
+        </section>
+
+      
+    </main>
+
+    <footer class="footer">
+        <h3>Creative CSS Studio</h3>
+        
+    </footer>
+
+</body>
+</html>

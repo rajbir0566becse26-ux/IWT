@@ -1,0 +1,632 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Student Profile</title>
+
+    <style>
+        /* Element selector */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f3ec;
+            color: #34483d;
+        }
+
+        header {
+            background: #28483d;
+            color: white;
+            padding: 25px 5%;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #dce8dd;
+            margin: 8px 0 0;
+        }
+
+        nav {
+            margin-top: 18px;
+        }
+
+        /* Combined selector */
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 25px;
+            font-size: 14px;
+        }
+
+        main {
+            width: 94%;
+            max-width: 1500px;
+            margin: 28px auto;
+        }
+
+        section {
+            margin-bottom: 28px;
+        }
+
+        /* Class selector */
+        .section-title {
+            color: #a15c43;
+            font-size: 23px;
+            border-bottom: 2px solid #d8c6b0;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            background: #fffdf7;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .profile-photo {
+            width: 190px;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-info h2 {
+            font-size: 30px;
+            margin: 0 0 12px;
+        }
+
+        .profile-info p {
+            line-height: 1.8;
+            margin: 10px 0;
+        }
+
+        /* ID selector */
+        #student-name {
+            color: #a15c43;
+        }
+
+        .highlight {
+            color: #a15c43;
+            font-weight: bold;
+        }
+
+        .profile-label {
+            display: inline-block;
+            background: #e8ece1;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin: 5px 5px 0 0;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .card {
+            background: #fffdf7;
+            padding: 25px;
+            border-radius: 14px;
+        }
+
+        /* Element selector */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5dfd3;
+        }
+
+        th {
+            background: #28483d;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #edf0e6;
+        }
+
+        .interest-layout {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .interest-photo {
+            width: 145px;
+            height: 155px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .interest-text {
+            flex: 1;
+            line-height: 1.8;
+        }
+
+        .interest-text ul {
+            padding-left: 20px;
+        }
+
+        .interest-text li {
+            margin-bottom: 7px;
+        }
+
+        .photo-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .photo-strip img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .photo-caption {
+            font-size: 14px;
+            color: #6d786b;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .quote {
+            background: #e8ece1;
+            padding: 24px;
+            border-left: 5px solid #a15c43;
+            border-radius: 10px;
+            font-size: 19px;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .skill-table td:first-child {
+            font-weight: bold;
+        }
+
+        .skill-table td:last-child {
+            color: #52765b;
+        }
+
+        .demo {
+            background: #fffdf7;
+            padding: 25px;
+            border-radius: 14px;
+            line-height: 1.8;
+        }
+
+        /* Element selector */
+        .demo p {
+            color: #52765b;
+        }
+
+        /* Class selector */
+        .specificity-demo {
+            color: #52765b;
+        }
+
+        /* ID selector: highest specificity in this example */
+        #specificity-example {
+            color: #a15c43;
+            font-weight: bold;
+        }
+
+        /* Class selector for inheritance */
+        .inheritance-demo {
+            color: #52765b;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #28483d;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+
+        /* Responsive screen layout */
+        @media (max-width: 700px) {
+            .profile-card,
+            .interest-layout {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-photo {
+                width: 150px;
+                height: 160px;
+            }
+
+            .photo-strip img {
+                height: 120px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin-bottom: 12px;
+            }
+        }
+
+        /* A4 printing layout */
+        @page {
+            size: A4;
+            margin: 10mm;
+        }
+
+        @media print {
+            body {
+                background: white;
+                font-size: 11pt;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            header {
+                padding: 18px 25px;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            main {
+                width: 100%;
+                max-width: none;
+                margin: 15px 0;
+            }
+
+            section {
+                margin-bottom: 18px;
+            }
+
+            .profile-card {
+                padding: 20px;
+                gap: 25px;
+                margin-bottom: 20px;
+            }
+
+            .profile-photo {
+                width: 150px;
+                height: 165px;
+            }
+
+            .profile-info h2 {
+                font-size: 23px;
+            }
+
+            .section-title {
+                font-size: 18px;
+                margin-bottom: 12px;
+            }
+
+            .card {
+                padding: 16px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+
+            .interest-photo {
+                width: 110px;
+                height: 120px;
+            }
+
+            .photo-strip img {
+                height: 135px;
+            }
+
+            .quote {
+                padding: 18px;
+                font-size: 16px;
+            }
+
+            .demo {
+                padding: 18px;
+            }
+
+            /* Start the second printed page */
+            .page-two {
+                break-before: page;
+                page-break-before: always;
+            }
+
+            .no-break {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            footer {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>MY STUDENT PROFILE</h1>
+        <p>A little world of learning, creativity and dreams</p>
+
+        <nav>
+            <a href="#profile">Profile</a>
+            <a href="#education">Education</a>
+            <a href="#interests">Interests</a>
+            <a href="#css">CSS Concepts</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- PAGE ONE -->
+
+        <section id="profile">
+            <div class="profile-card">
+
+                <img class="profile-photo"
+                     src="photo.jpg"
+                     alt="Student portrait">
+
+                <div class="profile-info">
+                    <h2 id="student-name">Hello Everyone</h2>
+
+                    <p>
+                        I am a  Computer Science and Engineering student
+                        who loves technology, creativity and learning
+                        something new every day.
+                    </p>
+
+                    <p>
+                        <span class="highlight">My dream:</span>
+                        To create meaningful technology and become
+                        a successful software professional.
+                    </p>
+
+                    <p>
+                        <strong>My motto:</strong>
+                        Learn with curiosity. Create with purpose.
+                    </p>
+
+                    <span class="profile-label">Creative Thinker</span>
+                    <span class="profile-label">Future Developer</span>
+                    <span class="profile-label">Lifelong Learner</span>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="two-columns">
+
+            <section id="education" class="card">
+                <h2 class="section-title">Academic Details</h2>
+
+                <table>
+                    <tr>
+                        <th>Particulars</th>
+                        <th>Details</th>
+                    </tr>
+
+                    <tr>
+                        <td>Course</td>
+                        <td>B.E. CSE</td>
+                    </tr>
+
+                    <tr>
+                        <td>Semester</td>
+                        <td>First</td>
+                    </tr>
+
+                    <tr>
+                        <td>Roll Number</td>
+                        <td>2610990566</td>
+                    </tr>
+
+                    <tr>
+                        <td>Favourite Subject</td>
+                        <td>Programming</td>
+                    </tr>
+
+                    <tr>
+                        <td>Academic Year</td>
+                        <td>2026–2027</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section class="card">
+                <h2 class="section-title">My Interests</h2>
+
+                <div class="interest-layout">
+
+                    <img class="interest-photo"
+                         src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=400&q=85"
+                         alt="Beautiful programming workspace">
+
+                    <div class="interest-text">
+                        I enjoy exploring new ideas and
+                        turning them into useful projects.
+
+                        <ul>
+                            <li>Web development</li>
+                            <li>Programming</li>
+                            <li>Reading and creativity</li>
+                            <li>Problem-solving</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+
+        <section class="no-break">
+            <h2 class="section-title">My World of Inspiration</h2>
+
+            <div class="photo-strip">
+
+                <div>
+                    <img
+                        src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=600&q=85"
+                        alt="Peaceful study workspace">
+                    <p class="photo-caption">A peaceful place to learn</p>
+                </div>
+
+                <div>
+                    <img
+                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=85"
+                        alt="Creative digital workspace">
+                    <p class="photo-caption">Ideas become reality</p>
+                </div>
+
+                <div>
+                    <img
+                        src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=85"
+                        alt="Portrait in natural light">
+                    <p class="photo-caption">A bright future ahead</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="no-break">
+            <div class="quote">
+                "Every small step brings me closer
+                to a bigger dream."
+            </div>
+        </section>
+
+        <!-- PAGE TWO -->
+
+        <div class="page-two">
+
+            <section>
+                <h2 class="section-title">My Digital Skills</h2>
+
+                <table class="skill-table">
+                    <tr>
+                        <th>Skill</th>
+                        <th>What I Am Learning</th>
+                        <th>My Goal</th>
+                    </tr>
+
+                    <tr>
+                        <td>HTML</td>
+                        <td>Creating structured webpages</td>
+                        <td>Build accessible websites</td>
+                    </tr>
+
+                    <tr>
+                        <td>CSS</td>
+                        <td>Styling and designing webpages</td>
+                        <td>Create attractive layouts</td>
+                    </tr>
+
+                    <tr>
+                        <td>C Programming</td>
+                        <td>Logic and problem-solving</td>
+                        <td>Write efficient programs</td>
+                    </tr>
+
+                    <tr>
+                        <td>Linux</td>
+                        <td>Commands and file management</td>
+                        <td>Understand operating systems</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="css">
+                <h2 class="section-title">CSS Selector Demonstration</h2>
+
+                <div class="demo">
+                    <p>
+                        This paragraph is styled using an element
+                        selector and a class selector.
+                    </p>
+
+                    <p id="specificity-example">
+                        This text demonstrates CSS specificity.
+                    </p>
+
+                    <p>
+                        The ID selector has higher specificity
+                        than the element and class selectors.
+                    </p>
+
+                    <h3>Inheritance</h3>
+
+                    <div class="inheritance-demo">
+                        This parent element has green text.
+
+                        <p>
+                            This paragraph inherits the text color
+                            and line height from its parent.
+                        </p>
+
+                        <span>
+                            This span also inherits the parent's
+                            text color and line height.
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title">My Learning Philosophy</h2>
+
+                <div class="quote">
+                    "Success is not about knowing everything.
+                    It is about having the courage to learn,
+                    the patience to practise, and the confidence
+                    to keep moving forward."
+                </div>
+            </section>
+
+           
+
+        </div>
+
+    </main>
+
+    <footer>
+        My Student Profile | Designed with HTML5 and CSS3
+    </footer>
+
+</body>
+</html>

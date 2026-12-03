@@ -1,0 +1,661 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saffron & Sage | Food Menu</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #f4e9dc;
+    color: #39291f;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.page {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    overflow: hidden;
+    background: #fffdf8;
+    border: 1px solid #e6d5c3;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(74, 45, 27, 0.13);
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 4%;
+    border-bottom: 1px solid #eadfd3;
+}
+
+.logo {
+    color: #5b3828;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #c17a3b;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: #655348;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Hero */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+    padding: 30px 4%;
+    background: linear-gradient(110deg, #f8e2cc, #f8eee0 55%, #e9e8d8);
+}
+
+.hero-content {
+    flex: 1 1 48%;
+    min-width: 0;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 7px 13px;
+    border: 1px solid #d7b18b;
+    border-radius: 20px;
+    color: #86552f;
+    background: #fff9f0;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin: 0 0 14px;
+    color: #4a3024;
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 49px);
+    line-height: 1.08;
+}
+
+.hero h1 span {
+    color: #bd7135;
+    font-style: italic;
+}
+
+.hero p {
+    max-width: 440px;
+    margin: 0 0 20px;
+    color: #705e50;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 2px solid #75472b;
+    border-radius: 25px;
+    color: white;
+    background: #75472b;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.hero-button:hover {
+    color: #75472b;
+    background: transparent;
+}
+
+.hero-image-wrap {
+    flex: 1 1 48%;
+    min-width: 0;
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    border: 6px solid #fffaf2;
+    border-radius: 20px 55px 20px 55px;
+    box-shadow: 0 12px 25px rgba(70, 42, 25, 0.18);
+}
+
+/* Menu */
+.menu-section {
+    padding: 30px 4%;
+}
+
+.menu-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.menu-label {
+    margin-bottom: 6px;
+    color: #bd7135;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.menu-heading h2 {
+    margin: 0;
+    color: #4a3024;
+    font-family: Georgia, serif;
+    font-size: 29px;
+}
+
+.menu-heading p {
+    margin: 6px 0 0;
+    color: #857467;
+    font-size: 13px;
+}
+
+/* Flexbox food cards */
+.menu-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 18px;
+}
+
+.food-card {
+    display: flex;
+    flex: 1 1 calc(33.333% - 18px);
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #eadccf;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 6px 16px rgba(79, 53, 35, 0.08);
+}
+
+.food-card img {
+    display: block;
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+}
+
+.food-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 14px;
+}
+
+.food-category {
+    color: #b46b36;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.food-info h3 {
+    margin: 7px 0;
+    color: #4a3024;
+    font-family: Georgia, serif;
+    font-size: 19px;
+}
+
+.food-info p {
+    flex: 1;
+    margin: 0 0 12px;
+    color: #79695e;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.food-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #f0e6dc;
+}
+
+.price {
+    color: #75472b;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.food-tag {
+    padding: 5px 9px;
+    border-radius: 15px;
+    color: #6d5d3f;
+    background: #f5edda;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Footer note */
+.menu-note {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 4% 22px;
+    padding: 14px 18px;
+    border: 1px solid #e5d5bd;
+    border-radius: 12px;
+    background: #f8f1e5;
+}
+
+.menu-note strong {
+    color: #65442d;
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+.menu-note span {
+    color: #81705e;
+    font-size: 12px;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 17px 4%;
+    color: #f8eee3;
+    background: #4a3024;
+}
+
+footer strong {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+footer span {
+    color: #e7d4c0;
+    font-size: 11px;
+}
+
+/* Tablet */
+@media (max-width: 800px) {
+    body {
+        padding: 10px;
+    }
+
+    .hero-image {
+        height: 230px;
+    }
+
+    .food-card {
+        flex-basis: calc(50% - 18px);
+    }
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-image {
+        height: 220px;
+    }
+
+    .food-card {
+        flex-basis: 100%;
+    }
+
+    .menu-note {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* A4 print layout */
+@page {
+    size: A4 portrait;
+    margin: 8mm;
+}
+
+@media print {
+    html,
+    body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: white;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .page {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        overflow: visible;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    header {
+        padding: 9px 3%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero {
+        gap: 16px;
+        padding: 18px 3%;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 11px;
+        line-height: 1.45;
+    }
+
+    .hero-image {
+        height: 155px;
+        border-width: 3px;
+    }
+
+    .eyebrow {
+        margin-bottom: 6px;
+        padding: 4px 8px;
+        font-size: 8px;
+    }
+
+    .menu-section {
+        padding: 18px 3%;
+    }
+
+    .menu-heading {
+        margin-bottom: 12px;
+    }
+
+    .menu-heading h2 {
+        font-size: 23px;
+    }
+
+    .menu-heading p {
+        font-size: 10px;
+    }
+
+    .menu-list {
+        gap: 10px;
+    }
+
+    .food-card {
+        flex: 1 1 calc(33.333% - 10px);
+        break-inside: avoid;
+        box-shadow: none;
+        border-radius: 9px;
+    }
+
+    .food-card img {
+        height: 105px;
+    }
+
+    .food-info {
+        padding: 9px;
+    }
+
+    .food-info h3 {
+        margin: 5px 0;
+        font-size: 15px;
+    }
+
+    .food-info p {
+        margin-bottom: 7px;
+        font-size: 9px;
+        line-height: 1.35;
+    }
+
+    .food-category,
+    .food-tag {
+        font-size: 8px;
+    }
+
+    .food-bottom {
+        padding-top: 6px;
+    }
+
+    .price {
+        font-size: 12px;
+    }
+
+    .menu-note {
+        margin: 0 3% 12px;
+        padding: 9px 12px;
+    }
+
+    .menu-note strong {
+        font-size: 13px;
+    }
+
+    .menu-note span {
+        font-size: 9px;
+    }
+
+    footer {
+        padding: 11px 3%;
+    }
+
+    footer strong {
+        font-size: 14px;
+    }
+
+    footer span {
+        font-size: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+    <header>
+        <div class="logo">SAFFRON <span>&</span> SAGE</div>
+        <nav>
+            <a href="#menu">Our Menu</a>
+            <a href="#specials">Chef's Picks</a>
+            <a href="#contact">Visit Us</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">Fresh ingredients • Made with love</div>
+            <h1>A little taste of <span>happiness.</span></h1>
+            <p>
+                From bubbling oven-fresh pizza to colorful, freshly prepared
+                favorites, every plate is made with care and served with a
+                little extra joy.
+            </p>
+            <a class="hero-button" href="#menu">Explore our menu</a>
+        </div>
+
+        <div class="hero-image-wrap">
+            <img class="hero-image"
+                 src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=85"
+                 alt="Appetizing restaurant meal with beautifully prepared food">
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <div class="menu-heading">
+            <div>
+                <div class="menu-label">From our kitchen</div>
+                <h2>Today’s delicious picks</h2>
+                <p>Fresh, flavorful favorites for every kind of craving.</p>
+            </div>
+        </div>
+
+        <div class="menu-list">
+
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85"
+                     alt="Fresh pizza topped with cheese and vegetables">
+                <div class="food-info">
+                    <div class="food-category">Oven fresh</div>
+                    <h3>Garden Pizza</h3>
+                    <p>Golden crust, roasted vegetables, herbs, and melted cheese.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹299</span>
+                        <span class="food-tag">Popular</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+                     alt="Juicy burger with fresh lettuce and tomato">
+                <div class="food-info">
+                    <div class="food-category">House favorite</div>
+                    <h3>Classic Burger</h3>
+                    <p>A juicy patty layered with crisp lettuce and our special sauce.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹249</span>
+                        <span class="food-tag">Best seller</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
+                     alt="Colorful fresh salad bowl">
+                <div class="food-info">
+                    <div class="food-category">Fresh and bright</div>
+                    <h3>Rainbow Salad</h3>
+                    <p>Crunchy greens, colorful vegetables, and a zesty dressing.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹199</span>
+                        <span class="food-tag">Fresh pick</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85"
+                     alt="Grilled food served hot">
+                <div class="food-info">
+                    <div class="food-category">From the grill</div>
+                    <h3>Smoky Grill Plate</h3>
+                    <p>Flavorful grilled bites with a smoky finish and fresh sides.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹349</span>
+                        <span class="food-tag">Chef’s pick</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85"
+                     alt="Ice cream dessert with colorful toppings">
+                <div class="food-info">
+                    <div class="food-category">Sweet treat</div>
+                    <h3>Berry Sundae</h3>
+                    <p>Creamy scoops topped with berries and a sweet drizzle.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹179</span>
+                        <span class="food-tag">Sweet favorite</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85"
+                     alt="Iced coffee served in a glass">
+                <div class="food-info">
+                    <div class="food-category">Chilled refreshment</div>
+                    <h3>Vanilla Iced Coffee</h3>
+                    <p>Chilled coffee blended with creamy vanilla and a hint of sweetness.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹149</span>
+                        <span class="food-tag">Cool favorite</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <div class="menu-note" id="specials">
+        <strong>Good food. Good mood.</strong>
+        <span>Freshly prepared • Made to order • Served with a smile</span>
+    </div>
+
+    <footer id="contact">
+        <strong>SAFFRON & SAGE</strong>
+        <span>Come hungry, leave happy. | Open daily 11 AM – 10 PM</span>
+    </footer>
+
+</div>
+</body>
+</html>

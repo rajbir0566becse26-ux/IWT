@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Current - News Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f2f5f8;
+            color: #202a35;
+            line-height: 1.5;
+        }
+
+        .top-strip {
+            background: #102b46;
+            color: white;
+            text-align: center;
+            padding: 0.45rem 1rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+        }
+
+        .site-header {
+            background: white;
+            border-bottom: 0.25rem solid #e84b3c;
+            padding: 1.2rem 4vw;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .brand {
+            margin: 0;
+            color: #102b46;
+            font-family: Georgia, serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            line-height: 1.1;
+        }
+
+        .brand span {
+            color: #e84b3c;
+        }
+
+        .tagline {
+            margin: 0.35rem 0 0;
+            color: #667585;
+            font-size: 0.9rem;
+        }
+
+        .edition {
+            color: #e84b3c;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .nav-bar {
+            background: #173d5e;
+            padding: 0.7rem 4vw;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 2rem;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .nav-inner a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: bold;
+        }
+
+        .nav-inner a:hover {
+            color: #ffd1a8;
+        }
+
+        .page {
+            width: 92%;
+            max-width: 1400px;
+            margin: 1.5rem auto;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 0 0 1rem;
+            color: #102b46;
+            font-size: 1.35rem;
+        }
+
+        .section-heading::before {
+            content: "";
+            width: 0.35rem;
+            height: 1.5rem;
+            background: #e84b3c;
+            flex-shrink: 0;
+        }
+
+        .lead-story {
+            display: flex;
+            align-items: stretch;
+            gap: 1.5rem;
+            background: white;
+            border-radius: 0.8rem;
+            overflow: hidden;
+            box-shadow: 0 0.3rem 1.2rem #102b4612;
+            margin-bottom: 1.7rem;
+        }
+
+        .lead-image {
+            width: 55%;
+            min-height: 20rem;
+            object-fit: cover;
+        }
+
+        .lead-content {
+            flex: 1;
+            padding: 1.5rem 1.5rem 1.5rem 0;
+            align-self: center;
+        }
+
+        .category {
+            display: inline-block;
+            background: #fff0eb;
+            color: #c83c2e;
+            padding: 0.25rem 0.65rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .lead-content h2 {
+            margin: 0.8rem 0;
+            color: #102b46;
+            font-family: Georgia, serif;
+            font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+            line-height: 1.15;
+        }
+
+        .lead-content p {
+            color: #596979;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .byline {
+            color: #7b8792;
+            font-size: 0.8rem;
+        }
+
+        .news-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            align-items: stretch;
+        }
+
+        .news-card {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 calc(33.333% - 1.2rem);
+           width: 100%;
+           height: auto;
+            object-fit: contain;
+            display: block;
+            background: white;
+            border-radius: 0.7rem;
+           aspect-ratio: auto;
+            overflow: hidden;
+            box-shadow: 0 0.25rem 0.9rem #102b4610;
+        }
+
+        .news-card img {
+            width: 100%;
+             aspect-ratio: 16/9;
+            height:145px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 1rem;
+        }
+
+        .card-content h3 {
+            margin: 0.55rem 0;
+            color: #173d5e;
+            font-family: Georgia, serif;
+            font-size: 1.25rem;
+            line-height: 1.25;
+        }
+
+        .card-content p {
+            margin: 0 0 0.8rem;
+            color: #5c6875;
+            font-size: 0.92rem;
+        }
+
+        .card-content .byline {
+            margin-top: auto;
+            padding-top: 0.5rem;
+        }
+
+        .bottom-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            padding: 1rem 1.3rem;
+            background: #e5edf4;
+            border-left: 0.35rem solid #e84b3c;
+            border-radius: 0.4rem;
+        }
+
+        .bottom-banner strong {
+            color: #102b46;
+        }
+
+        .bottom-banner span {
+            color: #526477;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #102b46;
+            color: white;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* Tablet breakpoint */
+        @media (max-width: 900px) {
+            .page {
+                width: 94%;
+            }
+
+            .lead-story {
+                gap: 1rem;
+            }
+
+            .lead-image {
+                width: 48%;
+                min-height: 18rem;
+            }
+
+            .lead-content {
+                padding: 1rem 1rem 1rem 0;
+            }
+
+            .news-card {
+                flex-basis: calc(50% - 1.2rem);
+            }
+        }
+
+        /* Mobile breakpoint */
+        @media (max-width: 600px) {
+            .site-header {
+                padding: 1rem 5vw;
+            }
+
+            .header-inner {
+                align-items: flex-start;
+            }
+
+            .edition {
+                font-size: 0.75rem;
+            }
+
+            .nav-inner {
+                justify-content: flex-start;
+                gap: 0.55rem 1.1rem;
+            }
+
+            .page {
+                width: 92%;
+                margin: 1rem auto;
+            }
+
+            .lead-story {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .lead-image {
+                width: 100%;
+                min-height: 0;
+                height: 13rem;
+            }
+
+            .lead-content {
+                padding: 1rem;
+            }
+
+            .news-card {
+                flex-basis: 100%;
+            }
+
+            .news-card img {
+                height: 13rem;
+            }
+
+            .bottom-banner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+       
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 0.7cm;
+            }
+
+            body {
+                background: white;
+                font-size: 10pt;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .top-strip {
+                padding: 0.25rem;
+                font-size: 8pt;
+            }
+
+            .site-header {
+                padding: 0.5rem 1%;
+            }
+
+            .brand {
+                font-size: 24pt;
+            }
+
+            .tagline {
+                font-size: 9pt;
+            }
+
+            .nav-bar {
+                padding: 0.4rem 1%;
+            }
+
+            .nav-inner {
+                justify-content: space-between;
+                gap: 0.4rem;
+            }
+
+            .nav-inner a {
+                font-size: 9pt;
+            }
+
+            .page {
+                width: 100%;
+                max-width: none;
+                margin: 0.45rem 0 0;
+            }
+
+            .section-heading {
+                margin-bottom: 0.45rem;
+                font-size: 14pt;
+            }
+
+            .lead-story {
+                gap: 0.7rem;
+                margin-bottom: 0.7rem;
+                box-shadow: none;
+                border: 1px solid #d7dee5;
+                break-inside: avoid;
+            }
+
+            .lead-image {
+                width: 43%;
+                min-height: 0;
+                height: 7.5rem;
+            }
+
+            .lead-content {
+                padding: 0.5rem 0.6rem 0.5rem 0;
+            }
+
+            .lead-content h2 {
+                margin: 0.3rem 0;
+                font-size: 17pt;
+            }
+
+            .lead-content p {
+                margin: 0.25rem 0;
+                font-size: 9pt;
+            }
+
+            .category {
+                padding: 0.1rem 0.4rem;
+                font-size: 7pt;
+            }
+
+            .news-grid {
+                gap: 0.55rem;
+            }
+
+            .news-card {
+                flex-basis: calc(33.333% - 0.55rem);
+                box-shadow: none;
+                border: 1px solid #d7dee5;
+                break-inside: avoid;
+            }
+
+            .news-card img {
+                height: 4.5rem;
+            }
+
+            .card-content {
+                padding: 0.45rem;
+            }
+
+            .card-content h3 {
+                margin: 0.2rem 0;
+                font-size: 10pt;
+            }
+
+            .card-content p {
+                margin: 0.2rem 0;
+                font-size: 8pt;
+                line-height: 1.3;
+            }
+
+            .byline {
+                font-size: 7pt;
+            }
+
+            .bottom-banner {
+                margin-top: 0.65rem;
+                padding: 0.55rem 0.7rem;
+            }
+
+            footer {
+                margin-top: 0.6rem;
+                padding: 0.45rem;
+                font-size: 8pt;
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+             
+            img{
+                max-width: 100%;
+                height: auto;
+                object-fit: contain;
+            }
+            .image-row img{
+                width:220px;
+                height: auto;
+                max-height: 145px;
+                object-fit: contain;
+            }
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div class="top-strip">
+        YOUR WORLD. YOUR NEWS. EVERY DAY.
+    </div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div>
+                <h1 class="brand">The Daily <span>Current</span></h1>
+                <p class="tagline">Clear stories. Fresh perspectives.</p>
+            </div>
+            <div class="edition">Independent News · Daily Edition</div>
+        </div>
+    </header>
+
+    <nav class="nav-bar">
+        <div class="nav-inner">
+            <a href="#">Home</a>
+            <a href="#">World</a>
+            <a href="#">Technology</a>
+            <a href="#">Business</a>
+            <a href="#">Environment</a>
+            <a href="#">Culture</a>
+        </div>
+    </nav>
+
+    <main class="page">
+        <h2 class="section-heading">Top Story</h2>
+
+        <article class="lead-story">
+            <img
+                class="lead-image"
+                src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
+                alt="Modern city skyline in warm evening light">
+
+            <div class="lead-content">
+                <span class="category">Future Cities</span>
+                <h2>Tomorrow’s Cities Are Being Designed Around People</h2>
+                <p>
+                    From greener streets to smarter public spaces, urban planners
+                    are rethinking how communities can become healthier, more
+                    connected and easier to live in.
+                </p>
+                <div class="byline">By News Desk · 6 min read</div>
+            </div>
+        </article>
+
+        <h2 class="section-heading">Latest Headlines</h2>
+
+        <section class="news-grid">
+            <article class="news-card">
+                <img
+                    src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85"
+                    alt="Computer technology and electronic components">
+                <div class="card-content">
+                    <span class="category">Technology</span>
+                    <h3>New Ideas Are Changing the Way We Use Technology</h3>
+                    <p>Researchers and creators are exploring tools that can make everyday tasks easier and more accessible.</p>
+                    <div class="byline">Technology · 4 min read</div>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <img
+                    src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=85"
+                    alt="City buildings and streets viewed from above">
+                <div class="card-content">
+                    <span class="category">Business</span>
+                    <h3>Local Businesses Find Fresh Ways to Reach Customers</h3>
+                    <p>Small businesses are combining community connections with digital services to grow and adapt.</p>
+                    <div class="byline">Business · 3 min read</div>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <img
+                    src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=85"
+                    alt="Green hills and misty landscape">
+                <div class="card-content">
+                    <span class="category">Environment</span>
+                    <h3>Community Projects Bring More Green Spaces to Towns</h3>
+                    <p>Neighbourhood gardens and tree-planting projects are creating welcoming spaces for people and wildlife.</p>
+                    <div class="byline">Environment · 5 min read</div>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <img
+                    src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85"
+                    alt="Students studying together at a table">
+                <div class="card-content">
+                    <span class="category">Education</span>
+                    <h3>Learning Spaces Are Becoming More Collaborative</h3>
+                    <p>Schools and colleges are creating flexible spaces that encourage teamwork, discussion and discovery.</p>
+                    <div class="byline">Education · 4 min read</div>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <img
+                    src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85"
+                    alt="Sunlight over a scenic mountain landscape">
+                <div class="card-content">
+                    <span class="category">Travel</span>
+                    <h3>Slow Travel Inspires People to Explore Close to Home</h3>
+                    <p>More travellers are choosing thoughtful journeys that focus on local culture, nature and meaningful experiences.</p>
+                    <div class="byline">Travel · 3 min read</div>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85"
+                    alt="Person using a laptop for digital communication">
+                <div class="card-content">
+                    <span class="category">Digital Life</span>
+                    <h3>Digital Skills Open New Opportunities for Young People</h3>
+                    <p>Online learning and practical projects are helping students build skills for a changing world of work.</p>
+                    <div class="byline">Digital Life · 4 min read</div>
+                </div>
+            </article>
+        </section>
+
+        <div class="bottom-banner">
+            <strong>Stay curious. Stay informed.</strong>
+            <span>Independent reporting for a world that never stands still.</span>
+        </div>
+    </main>
+
+    <footer>
+        © 2026 The Daily Current · News, ideas and perspectives for everyone
+    </footer>
+</body>
+</html>

@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northfield College - Corrected Webpage</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #26384b;
+            background: #f4f7fb;
+            line-height: 1.5;
+        }
+
+        header {
+            padding: 20px 5%;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .college-name {
+            margin: 0;
+            color: #173e6b;
+            font-family: Georgia, serif;
+            font-size: clamp(27px, 4vw, 40px);
+        }
+
+        .college-name span { color: #e17b4b; }
+        .tagline { margin: 4px 0 0; color: #6c7a89; }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 28px;
+            padding: 13px 5%;
+            background: #173e6b;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover { color: #ffd2ad; }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            min-height: 260px;
+            background: linear-gradient(90deg, #173e6be8, #173e6b55),
+                url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=85") center/cover;
+            color: white;
+        }
+
+        .hero-content {
+            width: 100%;
+            padding: 35px 7%;
+        }
+
+        .hero h1 {
+            max-width: 750px;
+            margin: 0 0 12px;
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 4.5vw, 52px);
+            line-height: 1.1;
+        }
+
+        .hero p { max-width: 650px; }
+
+        .hero a {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 10px 18px;
+            border-radius: 25px;
+            background: #f0a06b;
+            color: #26384b;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1300px;
+            margin: 25px auto;
+        }
+
+        .section-title {
+            margin: 0 0 15px;
+            color: #173e6b;
+            font-family: Georgia, serif;
+            font-size: 27px;
+        }
+
+        .program-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .program-card {
+            flex: 1 1 calc(33.333% - 18px);
+            min-width: 230px;
+            overflow: hidden;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e1e7ed;
+        }
+
+        .program-card img {
+            display: block;
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+        }
+
+        .program-copy { padding: 15px 17px; }
+        .program-copy h3 { margin: 0 0 7px; color: #173e6b; }
+        .program-copy p { margin: 0; color: #647383; }
+
+        .details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .detail-box {
+            flex: 1 1 calc(50% - 18px);
+            min-width: 230px;
+            padding: 18px;
+            border-radius: 10px;
+            background: #e8eef6;
+            border-left: 5px solid #e17b4b;
+        }
+
+        .detail-box h3 { margin: 0 0 7px; color: #173e6b; }
+        .detail-box p { margin: 0; }
+
+        .contact-panel {
+            margin-top: 22px;
+            padding: 20px;
+            background: white;
+            border: 1px solid #e1e7ed;
+            border-radius: 10px;
+        }
+
+        .contact-panel form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: end;
+        }
+
+        .field {
+            flex: 1 1 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        label { font-weight: bold; }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #aebbc9;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        button {
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 6px;
+            background: #173e6b;
+            color: white;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover { background: #e17b4b; color: #26384b; }
+
+        footer {
+            margin-top: 25px;
+            padding: 17px;
+            background: #173e6b;
+            color: white;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .program-card { flex-basis: calc(50% - 18px); }
+            .program-card img { height: 155px; }
+        }
+
+        @media (max-width: 520px) {
+            header { padding: 18px 5%; }
+            nav { justify-content: flex-start; gap: 12px 20px; }
+            main { width: 92%; margin: 18px auto; }
+            .program-card, .detail-box { flex-basis: 100%; }
+            .program-card img { height: 190px; }
+        }
+
+        @media print {
+            @page { size: A4 portrait; margin: 0.7cm; }
+
+            body {
+                background: white;
+                font-size: 9.5pt;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            header { padding: 8px 1%; }
+            .college-name { font-size: 24pt; }
+            nav { padding: 7px 1%; justify-content: space-between; gap: 7px; }
+            .hero { min-height: 140px; }
+            .hero-content { padding: 15px 4%; }
+            .hero h1 { font-size: 22pt; }
+            main { width: 100%; max-width: none; margin: 10px 0; }
+            .section-title { margin-bottom: 8px; font-size: 17pt; }
+            .program-grid, .details { gap: 8px; }
+
+            .program-card {
+                flex-basis: calc(33.333% - 8px);
+                min-width: 0;
+                break-inside: avoid;
+            }
+
+            .program-card img { height: 95px; }
+            .program-copy { padding: 8px; }
+            .program-copy h3 { font-size: 11pt; }
+            .program-copy p, .detail-box p { font-size: 8.5pt; }
+            .detail-box { flex-basis: calc(50% - 8px); min-width: 0; padding: 9px; }
+            .contact-panel { margin-top: 10px; padding: 10px; }
+            input, select, button { padding: 6px; font-size: 9pt; }
+            footer { margin-top: 10px; padding: 8px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1 class="college-name">Northfield <span>College</span></h1>
+            <p class="tagline">Learn with purpose. Lead with confidence.</p>
+        </div>
+        <strong>EST. 1987 · LEARNING FOR TOMORROW</strong>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#programs">Programs</a>
+        <a href="#campus">Campus Life</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>A place to learn, explore, and grow.</h1>
+            <p>Discover supportive teaching, practical learning, and a campus community that helps students turn their goals into action.</p>
+            <a href="#programs">Explore our programs</a>
+        </div>
+    </section>
+
+    <main>
+        <section id="programs">
+            <h2 class="section-title">Explore Our Programs</h2>
+            <div class="program-grid">
+                <article class="program-card">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85"
+                         alt="Laptop and digital study workspace">
+                    <div class="program-copy">
+                        <h3>Computer Science</h3>
+                        <p>Build a strong foundation in programming, software development, and problem-solving through practical projects.</p>
+                    </div>
+                </article>
+
+                <article class="program-card">
+                    <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=85"
+                         alt="Engineering equipment in a workshop">
+                    <div class="program-copy">
+                        <h3>Engineering</h3>
+                        <p>Connect classroom concepts with design, experimentation, and real-world engineering challenges.</p>
+                    </div>
+                </article>
+
+                <article class="program-card">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85"
+                         alt="Students collaborating around a table">
+                    <div class="program-copy">
+                        <h3>Business Studies</h3>
+                        <p>Develop communication, teamwork, and analytical skills for a changing professional world.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="details" id="campus">
+            <article class="detail-box">
+                <h3>Campus Life</h3>
+                <p>Students can take part in clubs, workshops, cultural events, sports, and collaborative projects that make campus life active and memorable.</p>
+            </article>
+            <article class="detail-box" id="admissions">
+                <h3>Admissions</h3>
+                <p>Explore program options, review admission requirements, and contact the college team for guidance on the application process.</p>
+            </article>
+        </section>
+
+        <section class="contact-panel" id="contact">
+            <h2 class="section-title">Request Information</h2>
+            <p>Send your details and the admissions team can get in touch.</p>
+            <form action="mailto:admissions@example.com" method="post" enctype="text/plain">
+                <div class="field">
+                    <label for="visitorName">Your name</label>
+                    <input id="visitorName" name="name" type="text" placeholder="Enter your name" required>
+                </div>
+                <div class="field">
+                    <label for="visitorEmail">Email address</label>
+                    <input id="visitorEmail" name="email" type="email" placeholder="name@example.com" required>
+                </div>
+                <div class="field">
+                    <label for="interest">Program of interest</label>
+                    <select id="interest" name="program" required>
+                        <option value="">Choose a program</option>
+                        <option>Computer Science</option>
+                        <option>Engineering</option>
+                        <option>Business Studies</option>
+                    </select>
+                </div>
+                <button type="submit">Send request</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>Northfield College · Knowledge, community, opportunity</footer>
+</body>
+</html>

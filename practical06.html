@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+</head>
+<body>
+
+<h1 align="center">COLLEGE STUDENT REGISTRATION</h1>
+<p align="center">Welcome to Our College Online Registration Portal</p>
+<hr>
+
+<form>
+<table border="1" width="100%" cellpadding="8">
+<tr>
+    <th colspan="2">Personal Information</th>
+    <th colspan="2">Academic Information</th>
+</tr>
+
+<tr>
+    <td>Full Name:</td>
+    <td><input type="text" name="name" placeholder="Enter full name" required></td>
+    <td>Course:</td>
+    <td>
+        <select name="course">
+            <option>BCA</option>
+            <option>BBA</option>
+            <option>B.Com</option>
+            <option>BA</option>
+            <option>B.Sc</option>
+        </select>
+    </td>
+</tr>
+
+<tr>
+    <td>Date of Birth:</td>
+    <td><input type="date" name="dob"></td>
+    <td>Roll Number:</td>
+    <td><input type="text" name="roll" placeholder="Enter roll number"></td>
+</tr>
+
+<tr>
+    <td>Gender:</td>
+    <td>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+    </td>
+    <td>Semester:</td>
+    <td>
+        <select name="semester">
+            <option>Semester 1</option>
+            <option>Semester 2</option>
+            <option>Semester 3</option>
+            <option>Semester 4</option>
+            <option>Semester 5</option>
+            <option>Semester 6</option>
+        </select>
+    </td>
+</tr>
+
+<tr>
+    <td>Email:</td>
+    <td><input type="email" name="email" placeholder="Enter email"></td>
+    <td>Previous Qualification:</td>
+    <td>
+        <select name="qualification">
+            <option>12th Pass</option>
+            <option>Diploma</option>
+            <option>Graduate</option>
+        </select>
+    </td>
+</tr>
+
+<tr>
+    <td>Mobile Number:</td>
+    <td><input type="tel" name="mobile" placeholder="Enter mobile number"></td>
+    <td>Subjects of Interest:</td>
+    <td>
+        <input type="checkbox" name="subject" value="IT"> IT
+        <input type="checkbox" name="subject" value="Maths"> Maths
+        <input type="checkbox" name="subject" value="Business"> Business
+    </td>
+</tr>
+
+<tr>
+    <td>Password:</td>
+    <td><input type="password" name="password" placeholder="Create password"></td>
+    <td>Admission Type:</td>
+    <td>
+        <input type="radio" name="admission" value="Regular"> Regular
+        <input type="radio" name="admission" value="Distance"> Distance
+    </td>
+</tr>
+
+<tr>
+    <td>Address:</td>
+    <td><textarea name="address" rows="3" cols="20" placeholder="Enter address"></textarea></td>
+    <td>Hobbies:</td>
+    <td>
+        <input type="checkbox" name="hobby" value="Sports"> Sports
+        <input type="checkbox" name="hobby" value="Music"> Music
+        <input type="checkbox" name="hobby" value="Reading"> Reading
+    </td>
+</tr>
+
+<tr>
+    <td>City:</td>
+    <td><input type="text" name="city" placeholder="Enter city"></td>
+    <td>About Yourself:</td>
+    <td><textarea name="about" rows="3" cols="20" placeholder="Write a few lines"></textarea></td>
+</tr>
+
+<tr>
+    <td>Upload Photo:</td>
+    <td><input type="file" name="photo"></td>
+    <td>Registration Date:</td>
+    <td><input type="date" name="regdate"></td>
+</tr>
+
+<tr>
+    <td colspan="4" align="center">
+        <input type="checkbox" name="agree" required>
+        I confirm that the information provided is correct.
+    </td>
+</tr>
+
+<tr>
+    <td colspan="4" align="center">
+        <button type="submit">Submit Registration</button>
+        <button type="reset">Reset Form</button>
+    </td>
+</tr>
+</table>
+</form>
+
+<hr>
+<p align="center">Thank you for registering with our college!</p>
+
+</body>
+</html>

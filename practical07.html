@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+</head>
+<body>
+
+<center>
+    <h1>SUNRISE COLLEGE</h1>
+    <h2>STUDENT REGISTRATION FORM</h2>
+    <h3>Learn Today, Lead Tomorrow!</h3>
+    <p>Welcome to ABC College. Please fill in your details carefully.</p>
+</center>
+
+<hr>
+
+<form action="#" method="post">
+
+<table width="100%" border="1" cellpadding="8" cellspacing="0">
+
+<tr>
+    <th colspan="5">
+        STUDENT REGISTRATION DETAILS
+    </th>
+</tr>
+
+<tr>
+    <th colspan="2">PERSONAL INFORMATION</th>
+    <th> </th>
+    <th colspan="2">ACADEMIC INFORMATION</th>
+</tr>
+
+<tr>
+    <td>Name: *</td>
+    <td>
+        <input type="text" name="name" required
+        pattern="[A-Za-z ]{3,40}"
+        minlength="3" maxlength="40"
+        placeholder="Enter full name">
+    </td>
+    <td align="center">|</td>
+    <td>Registration No.: *</td>
+    <td>
+        <input type="text" name="regno" required
+        pattern="[A-Za-z0-9]{4,15}"
+        minlength="4" maxlength="15">
+    </td>
+</tr>
+
+<tr>
+    <td>Father's Name: *</td>
+    <td>
+        <input type="text" name="father" required
+        minlength="3" maxlength="40">
+    </td>
+    <td align="center">|</td>
+    <td>Course: *</td>
+    <td>
+        <select name="course" required>
+            <option value="">Select Course</option>
+            <option>BCA</option>
+            <option>BBA</option>
+            <option>B.Com.</option>
+            <option>B.Sc.</option>
+            <option>BA</option>
+            <option>B.Tech.</option>
+        </select>
+    </td>
+</tr>
+
+<tr>
+    <td>Email Address: *</td>
+    <td>
+        <input type="email" name="email" required
+        placeholder="example@gmail.com">
+    </td>
+    <td align="center">|</td>
+    <td>Department: *</td>
+    <td>
+        <select name="department" required>
+            <option value="">Select Department</option>
+            <option>Computer Science</option>
+            <option>Commerce</option>
+            <option>Management</option>
+            <option>Science</option>
+            <option>Arts</option>
+        </select>
+    </td>
+</tr>
+
+<tr>
+    <td>Mobile Number: *</td>
+    <td>
+        <input type="tel" name="mobile" required
+        pattern="[6-9][0-9]{9}" maxlength="10"
+        placeholder="10-digit number">
+    </td>
+    <td align="center">|</td>
+    <td>Year of Study: *</td>
+    <td>
+        <input type="number" name="year"
+        min="1" max="5" required>
+    </td>
+</tr>
+
+<tr>
+    <td>Date of Birth: *</td>
+    <td>
+        <input type="date" name="dob" required
+        min="1990-01-01" max="2010-12-31">
+    </td>
+    <td align="center">|</td>
+    <td>Previous Percentage: *</td>
+    <td>
+        <input type="number" name="percentage"
+        min="0" max="100" step="0.01" required>
+    </td>
+</tr>
+
+<tr>
+    <td>Gender: *</td>
+    <td>
+        <input type="radio" name="gender" value="Male" required> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+    </td>
+    <td align="center">|</td>
+    <td>Admission Type: *</td>
+    <td>
+        <input type="radio" name="admission"
+        value="Regular" required> Regular
+        <input type="radio" name="admission"
+        value="Lateral"> Lateral
+    </td>
+</tr>
+
+<tr>
+    <td>Password: *</td>
+    <td>
+        <input type="password" name="password"
+        minlength="8" maxlength="20" required
+        placeholder="8-20 characters">
+    </td>
+    <td align="center">|</td>
+    <td>Learning Mode: *</td>
+    <td>
+        <select name="mode" required>
+            <option value="">Select Mode</option>
+            <option>Classroom</option>
+            <option>Online</option>
+            <option>Hybrid</option>
+        </select>
+    </td>
+</tr>
+
+<tr>
+    <td>City: *</td>
+    <td>
+        <input type="text" name="city" required
+        minlength="2" maxlength="30">
+    </td>
+    <td align="center">|</td>
+    <td>Areas of Interest:</td>
+    <td>
+        <input type="checkbox" name="interest" value="Sports"> Sports
+        <input type="checkbox" name="interest" value="Music"> Music
+        <input type="checkbox" name="interest" value="Coding"> Coding
+    </td>
+</tr>
+
+<tr>
+    <td>PIN Code: *</td>
+    <td>
+        <input type="text" name="pin" required
+        pattern="[0-9]{6}" maxlength="6">
+    </td>
+    <td align="center">|</td>
+    <td>Career Goal:</td>
+    <td>
+        <input type="text" name="goal" maxlength="100"
+        placeholder="Your future ambition">
+    </td>
+</tr>
+
+<tr>
+    <td>Address: *</td>
+    <td>
+        <textarea name="address" rows="3" cols="25"
+        minlength="10" maxlength="150" required
+        placeholder="Enter complete address"></textarea>
+    </td>
+    <td align="center">|</td>
+    <td>Declaration: *</td>
+    <td>
+        <input type="checkbox" name="declaration"
+        value="yes" required>
+        I confirm all details are correct.
+    </td>
+</tr>
+
+<tr>
+    <td colspan="5" align="center">
+        <b>OUR MISSION</b>
+        <p>To provide quality education, develop practical skills,
+        encourage creativity, and prepare students for a successful future.</p>
+    </td>
+</tr>
+
+</table>
+
+<br>
+
+<center>
+    <input type="submit" value="Submit Registration">
+    &nbsp;&nbsp;
+    <input type="reset" value="Clear Form">
+
+    
+</center>
+
+</form>
+</body>
+</html>

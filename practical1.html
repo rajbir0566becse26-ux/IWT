@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Client Server Architecture</title>
+</head>
+
+<body 
+
+    <p>
+        Client-server architecture is a system in which a client
+        requests information and a server provides the information.
+        It is commonly used on the Internet to open websites,
+        send emails and watch videos.
+    </p>
+
+    <p>
+        For example, when we open a website in Google Chrome,
+        the browser acts as a client and the computer providing
+        the website acts as a server.
+    </p>
+
+
+    <h2>2. Main Components</h2>
+
+    <ul>
+        <li><b>Client:</b> Requests information from the server.</li>
+        <li><b>Server:</b> Receives requests and provides information.</li>
+        <li><b>Network:</b> Connects the client and server.</li>
+        <li><b>Protocol:</b> Rules used for communication.</li>
+    </ul>
+
+    <h2>3. Working of Client-Server Architecture</h2>
+
+    <p>It works in the following steps:</p>
+
+    <ol>
+        <li>The user enters a website address in the browser.</li>
+        <li>The browser sends a request to the server.</li>
+        <li>The server processes the request.</li>
+        <li>The server sends a response to the browser.</li>
+        <li>The browser displays the webpage.</li>
+    </ol>
+
+    <h2>4. HTTP Request and Response</h2>
+
+    <p>
+        HTTP stands for Hypertext Transfer Protocol.
+        It allows a browser and a web server to communicate.
+    </p>
+
+    <h3>HTTP Request</h3>
+
+    <p>
+        An HTTP request is a message sent by the client
+        to ask the server for a webpage or other information.
+    </p>
+
+    <pre>GET / HTTP/1.1
+Host: example.com</pre>
+
+    <h3>HTTP Response</h3>
+
+    <p>
+        An HTTP response is the message sent by the server
+        back to the client. It contains a status code and
+        may contain the requested webpage.
+    </p>
+
+    <pre>HTTP/1.1 200 OK
+Content-Type: text/html</pre>
+
+    <h2>5. Common HTTP Status Codes</h2>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <tr>
+            <th>Status Code</th>
+            <th>Meaning</th>
+        </tr>
+
+        <tr>
+            <td>200 OK</td>
+            <td>Request successful</td>
+        </tr>
+
+        <tr>
+            <td>301 Moved Permanently</td>
+            <td>Resource has moved to another address</td>
+        </tr>
+
+        <tr>
+            <td>404 Not Found</td>
+            <td>Requested page was not found</td>
+        </tr>
+
+        <tr>
+            <td>500 Internal Server Error</td>
+            <td>Problem occurred on the server</td>
+        </tr>
+    </table>
+
+    <h2>6. Observing HTTP Using Developer Tools</h2>
+
+    <p>Follow these steps in Google Chrome:</p>
+
+    <ol>
+        <li>Open Google Chrome.</li>
+        <li>Visit <a href="https://example.com">example.com</a>.</li>
+        <li>Right-click on the webpage and select Inspect.</li>
+        <li>Open the Network tab.</li>
+        <li>Reload the webpage using Ctrl + R.</li>
+        <li>Click the main webpage request.</li>
+        <li>Open Headers to see the request method and status code.</li>
+    </ol>
+
+    <h3>Information Observed</h3>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <tr>
+            <th>Item</th>
+            <th>Description</th>
+        </tr>
+
+        <tr>
+            <td>Request URL</td>
+            <td>Address of the requested webpage</td>
+        </tr>
+
+        <tr>
+            <td>Request Method</td>
+            <td>Action performed, such as GET</td>
+        </tr>
+
+        <tr>
+            <td>Status Code</td>
+            <td>Shows whether the request succeeded</td>
+        </tr>
+
+        <tr>
+            <td>Response Headers</td>
+            <td>Information returned by the server</td>
+        </tr>
+    </table>
+
+    <h2>7. Result</h2>
+
+    <p>
+        We studied client-server architecture and learned how
+        HTTP requests and responses work. We also learned how
+        to observe request details and status codes using
+        browser Developer Tools.
+    </p>
+
+    <hr>
+
+    <p align="center">
+        <b>Information and Web Technology Practical</b><br>
+        B.E. Computer Science and Engineering - Semester 1
+    </p>
+
+</body>
+</html>

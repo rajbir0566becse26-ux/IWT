@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom & Beyond - Pseudo-classes and Pseudo-elements</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f5f0;
+            color: #283b36;
+            line-height: 1.5;
+        }
+
+        .top-line {
+            height: 7px;
+            background: linear-gradient(to right, #487b68, #e3a66f, #d96d60);
+        }
+
+        header {
+            padding: 22px 5%;
+            background: #fffdf8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: clamp(28px, 4vw, 43px);
+            color: #315c4d;
+        }
+
+        .logo span { color: #d96d60; }
+        .tagline { margin: 5px 0 0; color: #7b8178; }
+
+        nav {
+            background: #315c4d;
+            padding: 13px 5%;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px 35px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.25s ease;
+        }
+
+        nav a:hover { color: #ffd5a6; }
+
+        nav a:focus-visible,
+        .discover:focus-visible {
+            outline: 3px solid #e3a66f;
+            outline-offset: 4px;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1350px;
+            margin: 25px auto;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            color: #c36b55;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .intro h2 {
+            margin: 8px 0;
+            color: #315c4d;
+            font-family: Georgia, serif;
+            font-size: clamp(27px, 3.5vw, 40px);
+        }
+
+        .intro p {
+            max-width: 780px;
+            margin: 0 auto;
+            color: #68756d;
+        }
+
+        .section-title {
+            margin: 25px 0 14px;
+            color: #315c4d;
+            font-family: Georgia, serif;
+            font-size: 26px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            margin-top: 7px;
+            background: #d96d60;
+            border-radius: 5px;
+        }
+
+        .garden-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .garden-card {
+            position: relative;
+            flex: 1 1 calc(33.333% - 20px);
+            min-width: 230px;
+            overflow: hidden;
+            background: white;
+            border-radius: 13px;
+            box-shadow: 0 5px 18px #315c4d16;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .garden-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px #315c4d2b;
+        }
+
+        /* ::before inserts a label without adding another HTML element */
+        .garden-card::before {
+            content: "GARDEN NOTES";
+            position: absolute;
+            z-index: 1;
+            top: 13px;
+            left: 13px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #fffdf0e8;
+            color: #315c4d;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .garden-card img {
+            display: block;
+            width: 100%;
+            height: 205px;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .garden-card:hover img { transform: scale(1.05); }
+
+        .card-copy { padding: 17px 19px 20px; }
+
+        .card-copy h3 {
+            margin: 0 0 8px;
+            color: #315c4d;
+            font-family: Georgia, serif;
+            font-size: 22px;
+        }
+
+        .card-copy p { margin: 0; color: #69766e; }
+
+        /* Different heading colors are selected with :nth-child() */
+        .garden-card:nth-child(2) .card-copy h3 { color: #b96c4d; }
+        .garden-card:nth-child(3) .card-copy h3 { color: #71894e; }
+
+        /* ::after creates a decorative underline */
+        .card-copy h3::after {
+            content: "";
+            display: block;
+            width: 45px;
+            height: 3px;
+            margin-top: 8px;
+            background: #e3a66f;
+            border-radius: 5px;
+        }
+
+        .discover {
+            display: inline-block;
+            margin-top: 13px;
+            padding: 9px 15px;
+            border-radius: 25px;
+            background: #315c4d;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .discover::after { content: "  →"; }
+
+        .discover:hover {
+            background: #c36b55;
+            transform: translateX(3px);
+        }
+
+        .tips-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .tip {
+            flex: 1 1 calc(33.333% - 15px);
+            min-width: 210px;
+            padding: 17px;
+            background: #e8eee6;
+            border-radius: 9px;
+        }
+
+        .tip h3 { margin: 0 0 6px; color: #315c4d; }
+        .tip p { margin: 0; color: #5f7166; }
+
+        .tip h3::before {
+            content: "✿ ";
+            color: #c36b55;
+        }
+
+        .quote {
+            margin-top: 22px;
+            padding: 18px 22px;
+            background: #e8eee6;
+            border-radius: 10px;
+            color: #315c4d;
+            font-family: Georgia, serif;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .quote::before {
+            content: "“";
+            color: #c36b55;
+            font-size: 38px;
+            vertical-align: -10px;
+        }
+
+        .quote::after {
+            content: "”";
+            color: #c36b55;
+            font-size: 38px;
+            vertical-align: -10px;
+        }
+
+        footer {
+            padding: 17px;
+            background: #315c4d;
+            color: white;
+            text-align: center;
+        }
+
+        @media (max-width: 750px) {
+            .garden-card { flex-basis: calc(50% - 20px); }
+            .garden-card img { height: 185px; }
+        }
+
+        @media (max-width: 520px) {
+            header { padding: 18px 5%; }
+            nav { justify-content: flex-start; gap: 12px 20px; }
+            main { width: 92%; margin: 18px auto; }
+            .garden-card, .tip { flex-basis: 100%; }
+            .garden-card img { height: 210px; }
+        }
+
+        @media print {
+            @page { size: A4 portrait; margin: 0.7cm; }
+
+            body {
+                background: white;
+                font-size: 9.5pt;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            header { padding: 8px 1%; }
+            .logo { font-size: 24pt; }
+            nav { padding: 7px 1%; justify-content: space-between; gap: 7px; }
+            main { width: 100%; max-width: none; margin: 10px 0; }
+            .intro { margin-bottom: 12px; }
+            .intro h2 { font-size: 22pt; }
+            .section-title { margin: 14px 0 8px; font-size: 17pt; }
+            .garden-grid, .tips-grid { gap: 8px; }
+
+            .garden-card {
+                flex-basis: calc(33.333% - 8px);
+                min-width: 0;
+                box-shadow: none;
+                border: 1px solid #dce3dc;
+                break-inside: avoid;
+            }
+
+            .garden-card img { height: 105px; }
+            .card-copy { padding: 8px; }
+            .card-copy h3 { font-size: 12pt; }
+            .card-copy p, .tip p { font-size: 8.5pt; }
+            .discover { margin-top: 7px; padding: 5px 9px; }
+            .tip { flex-basis: calc(33.333% - 8px); min-width: 0; padding: 9px; }
+            .tip h3 { font-size: 11pt; }
+            .quote { margin-top: 10px; padding: 10px; font-size: 14pt; }
+            footer { padding: 8px; }
+            .garden-card:hover, .garden-card:hover img { transform: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-line"></div>
+
+    <header>
+        <div>
+            <h1 class="logo">Bloom <span>&</span> Beyond</h1>
+            <p class="tagline">A little inspiration for a greener everyday</p>
+        </div>
+        <strong>THE GARDEN JOURNAL</strong>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Plant Stories</a>
+        <a href="#">Garden Ideas</a>
+        <a href="#">Plant Care</a>
+        <a href="#">Our Journal</a>
+    </nav>
+
+    <main>
+        <section class="intro">
+            <div class="eyebrow">Small moments, natural beauty</div>
+            <h2>Find Your Happy Place</h2>
+            <p>
+                Discover simple ways to bring the calm and colour of nature into
+                your home, your garden, and your everyday routine. From easy-care
+                plants to colourful flowers, every little corner can feel special.
+            </p>
+        </section>
+
+        <h2 class="section-title">Explore the Garden</h2>
+
+        <section class="garden-grid">
+            <article class="garden-card">
+                <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85"
+                     alt="Soft pink flowers in a sunny garden">
+                <div class="card-copy">
+                    <h3>Flowers & Colour</h3>
+                    <p>Bring a fresh, cheerful feeling to your space with seasonal blooms, soft colours, and lovely arrangements for every room.</p>
+                    <a class="discover" href="#">Explore flowers</a>
+                </div>
+            </article>
+
+            <article class="garden-card">
+                <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=85"
+                     alt="Green houseplants arranged in a bright room">
+                <div class="card-copy">
+                    <h3>Indoor Greenery</h3>
+                    <p>Make your room feel alive with leafy plants, natural textures, and simple care tips for creating a peaceful indoor space.</p>
+                    <a class="discover" href="#">Meet the plants</a>
+                </div>
+            </article>
+
+            <article class="garden-card">
+                <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=85"
+                     alt="Gardening tools and plants ready for planting">
+                <div class="card-copy">
+                    <h3>Garden Moments</h3>
+                    <p>Enjoy the small rewards of planting, watering, and watching something beautiful grow throughout the changing seasons.</p>
+                    <a class="discover" href="#">Start growing</a>
+                </div>
+            </article>
+        </section>
+
+        <h2 class="section-title">Simple Ways to Grow</h2>
+
+        <section class="tips-grid">
+            <article class="tip">
+                <h3>Choose the Right Light</h3>
+                <p>Notice how sunlight moves through your room and place each plant where it can grow comfortably.</p>
+            </article>
+            <article class="tip">
+                <h3>Water with Care</h3>
+                <p>Check the soil before watering. A little attention helps prevent overwatering and keeps roots healthy.</p>
+            </article>
+            <article class="tip">
+                <h3>Make Time to Notice</h3>
+                <p>Look for new leaves, fresh buds, and small changes. Gardening is a lovely way to slow down.</p>
+            </article>
+        </section>
+
+        <div class="quote">Let nature make room for a little happiness</div>
+    </main>
+
+    <footer>Bloom & Beyond · Grow something beautiful every day</footer>
+</body>
+</html>
+

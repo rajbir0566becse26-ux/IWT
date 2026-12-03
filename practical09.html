@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Student Portal</title>
+</head>
+<body>
+
+    <header>
+        <h1 align="center">ABC College Student Portal</h1>
+        <p align="center">Welcome to the Online Student Information System</p>
+        <hr>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a> |
+        <a href="#profile">Student Profile</a> |
+        <a href="#courses">Courses</a> |
+        <a href="#attendance">Attendance</a> |
+        <a href="#notice">Notices</a> |
+        <a href="#feedback">Feedback</a>
+        <hr>
+    </nav>
+
+    <main>
+        <section id="home">
+            <h2>Home</h2>
+            <p>Welcome to the ABC College Student Portal. This portal helps students access important academic information in one place. Students can check their profile, course details, attendance records, college notices and submit feedback through the forms provided below.</p>
+
+            <button type="button" onclick="alert('Welcome to the Student Portal!')">View Dashboard</button>
+            <button type="button" onclick="location.href='#feedback'">Give Feedback</button>
+        </section>
+
+        <hr>
+
+        <section id="profile">
+            <h2>Student Profile</h2>
+            <p>Enter your basic information to maintain your academic profile.</p>
+
+            <form>
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" required>
+                <br><br>
+
+                <label for="roll">Roll Number:</label>
+                <input type="text" id="roll" name="roll" required>
+                <br><br>
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required>
+                <br><br>
+
+                <label for="course">Course:</label>
+                <select id="course" name="course">
+                    <option>B.E. Computer Science Engineering</option>
+                    <option>B.E. Mechanical Engineering</option>
+                    <option>B.E. Civil Engineering</option>
+                    <option>B.E. Electrical Engineering</option>
+                </select>
+                <br><br>
+
+                <button type="submit">Submit Profile</button>
+                <button type="reset">Clear Form</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <section id="courses">
+            <h2>Course Details</h2>
+            <p>The following subjects are part of the first-semester Computer Science Engineering programme.</p>
+
+            <table border="1" width="100%" cellpadding="6">
+                <tr>
+                    <th>Subject Code</th>
+                    <th>Subject Name</th>
+                    <th>Department</th>
+                </tr>
+                <tr>
+                    <td>CSE101</td>
+                    <td>Programming in C</td>
+                    <td>Computer Science</td>
+                </tr>
+                <tr>
+                    <td>FCS101</td>
+                    <td>Fundamentals of Computer Science</td>
+                    <td>Computer Science</td>
+                </tr>
+                <tr>
+                    <td>MAT101</td>
+                    <td>Engineering Mathematics</td>
+                    <td>Mathematics</td>
+                </tr>
+                <tr>
+                    <td>IWT101</td>
+                    <td>Internet and Web Technology</td>
+                    <td>Computer Science</td>
+                </tr>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="attendance">
+            <h2>Attendance Information</h2>
+            <p>Students should attend classes regularly and check their attendance to meet college requirements.</p>
+
+            <table border="1" width="100%" cellpadding="6">
+                <tr>
+                    <th>Subject</th>
+                    <th>Classes Attended</th>
+                    <th>Total Classes</th>
+                </tr>
+                <tr>
+                    <td>Programming in C</td>
+                    <td>18</td>
+                    <td>20</td>
+                </tr>
+                <tr>
+                    <td>Mathematics</td>
+                    <td>17</td>
+                    <td>20</td>
+                </tr>
+                <tr>
+                    <td>Internet and Web Technology</td>
+                    <td>19</td>
+                    <td>20</td>
+                </tr>
+            </table>
+
+            <p><strong>Reminder:</strong> Contact your faculty member if you notice any error in your attendance record.</p>
+        </section>
+
+        <hr>
+
+        <section id="notice">
+            <h2>College Notices and Announcements</h2>
+            <p><strong>Notice 1:</strong> Students should check their examination timetable before the examination dates.</p>
+            <p><strong>Notice 2:</strong> All students must carry their college identity cards on campus.</p>
+            <p><strong>Notice 3:</strong> Students are encouraged to participate in technical events, workshops and seminars.</p>
+            <p><strong>Notice 4:</strong> Submit assignments before the deadlines announced by the respective faculty members.</p>
+        </section>
+
+        <hr>
+
+        <section id="feedback">
+            <h2>Student Feedback Form</h2>
+            <p>Share your suggestions to help the college improve its teaching, facilities and student services.</p>
+
+            <form>
+                <label for="studentname">Student Name:</label>
+                <input type="text" id="studentname" name="studentname" required>
+                <br><br>
+
+                <label for="rating">Rate the Portal:</label>
+                <select id="rating" name="rating" required>
+                    <option value="">Select Rating</option>
+                    <option>Excellent</option>
+                    <option>Good</option>
+                    <option>Average</option>
+                    <option>Needs Improvement</option>
+                </select>
+                <br><br>
+
+                <label for="message">Your Feedback:</label>
+                <br>
+                <textarea id="message" name="message" rows="4" cols="60" required></textarea>
+                <br><br>
+
+                <button type="submit">Submit Feedback</button>
+                <button type="reset">Clear Feedback</button>
+            </form>
+
+            <p><strong>Feedback Message:</strong> Thank you for helping us improve the student portal.</p>
+        </section>
+    </main>
+
+    <hr>
+
+    <footer>
+        <h3>ABC College</h3>
+        <p>Student Support: support@abccollege.example</p>
+        <p>For assistance, contact the college administration or your department office.</p>
+        <p align="center">Copyright 2026 ABC College. All rights reserved.</p>
+        <p align="center"><a href="#home">Back to Top</a></p>
+    </footer>
+
+</body>
+</html>
+
+

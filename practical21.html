@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Fest 2026</title>
+
+    <!-- Resource hints help external images connect faster -->
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Poppins", Arial, sans-serif;
+            color: #243047;
+            background: #f5f7fb;
+            line-height: 1.6;
+        }
+
+        img, video {
+            max-width: 100%;
+        }
+
+        img {
+            display: block;
+        }
+
+        .page-width {
+            width: 100%;
+            padding: 0 4%;
+        }
+
+        .topbar {
+            background: #172554;
+            color: white;
+            padding: 9px 4%;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #e6eaf2;
+        }
+
+        .nav {
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+
+        .brand {
+            color: #4f46e5;
+            font-size: 23px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: #243047;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #4f46e5;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 28px;
+            padding-top: 34px;
+            padding-bottom: 34px;
+            background: linear-gradient(120deg, #eef2ff, #fff7ed);
+        }
+
+        .eyebrow {
+            color: #6d28d9;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 8px 0 12px;
+            color: #172554;
+            font-size: clamp(30px, 4vw, 48px);
+            line-height: 1.15;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 0 18px;
+            color: #526078;
+        }
+
+        .primary-link {
+            display: inline-block;
+            padding: 10px 19px;
+            border-radius: 7px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 12px 28px #17255420;
+        }
+
+        section {
+            padding-top: 28px;
+            padding-bottom: 28px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 17px;
+        }
+
+        h2 {
+            margin: 0;
+            color: #172554;
+            font-size: clamp(22px, 2.5vw, 30px);
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: #667085;
+            font-size: 14px;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .event-card {
+            min-width: 0;
+            overflow: hidden;
+            background: white;
+            border: 1px solid #e7eaf1;
+            border-radius: 12px;
+            box-shadow: 0 5px 16px #1725540d;
+        }
+
+        .event-card img {
+            width: 100%;
+            height: 145px;
+            object-fit: cover;
+        }
+
+        .event-info {
+            padding: 13px 15px 15px;
+        }
+
+        .event-date {
+            color: #6d28d9;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        h3 {
+            margin: 4px 0 6px;
+            color: #172554;
+            font-size: 17px;
+        }
+
+        .event-info p {
+            margin: 0;
+            color: #667085;
+            font-size: 13px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .detail-panel {
+            padding: 20px;
+            background: white;
+            border: 1px solid #e7eaf1;
+            border-radius: 12px;
+        }
+
+        .detail-panel p {
+            margin-bottom: 0;
+            color: #667085;
+        }
+
+        .media-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .video-box {
+            overflow: hidden;
+            background: #172554;
+            border-radius: 12px;
+        }
+
+        .video-box video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 220px;
+            object-fit: cover;
+        }
+
+        .media-note {
+            padding: 20px;
+            background: #e0e7ff;
+            border-radius: 12px;
+        }
+
+        .media-note p {
+            margin-bottom: 0;
+        }
+
+        footer {
+            margin-top: 10px;
+            padding: 20px 4%;
+            background: #172554;
+            color: #e0e7ff;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* Tablet screens */
+        @media (max-width: 900px) {
+            .event-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hero {
+                grid-template-columns: 1fr 0.8fr;
+            }
+        }
+
+        /* Mobile screens */
+        @media (max-width: 600px) {
+            .page-width {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .nav {
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                gap: 10px 16px;
+            }
+
+            .hero,
+            .details-grid,
+            .media-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                height: 190px;
+            }
+
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-card {
+                display: grid;
+                grid-template-columns: 110px minmax(0, 1fr);
+                align-items: center;
+            }
+
+            .event-card img {
+                height: 100%;
+                min-height: 125px;
+            }
+
+            .event-info {
+                padding: 12px;
+            }
+
+            .video-box video {
+                width: 100%;
+                height: auto;
+                display: none;
+            }
+        }
+
+        /* Keep the layout readable when printed */
+        @media print {
+            body {
+                background: white;
+                font-size: 11pt;
+            }
+
+            .page-width {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .topbar,
+            .nav-links,
+            .primary-link,
+            .video-box {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1.2fr 0.8fr;
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+
+            .hero-image {
+                height: auto;
+                width: 100%;
+                object-fit: contain;
+            }
+
+            .event-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .event-card img {
+                height: auto;
+                width: 100%;
+                object-fit: contain;
+            }
+
+            .details-grid,
+            .media-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            section {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            footer {
+                margin-top: 0;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar">
+        Two days of creativity, technology and campus celebration
+    </div>
+
+    <header>
+        <nav class="nav page-width" aria-label="Main navigation">
+            <a class="brand" href="#">CAMPUS FEST</a>
+            <div class="nav-links">
+                <a href="#events">Events</a>
+                <a href="#schedule">Schedule</a>
+                <a href="#media">Highlights</a>
+                <a href="#visit">Visit Us</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero page-width">
+            <div>
+                <div class="eyebrow">College Fest • 2026</div>
+                <h1>Big ideas.<br>Bright campus.</h1>
+                <p>
+                    Join students, creators and performers for a lively campus
+                    celebration filled with music, innovation, art and new
+                    experiences.
+                </p>
+                <a class="primary-link" href="#events">Explore the events</a>
+            </div>
+
+            <img class="hero-image"
+                 src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=75"
+                 srcset="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=480&q=70 480w,
+                         https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=75 900w"
+                 sizes="(max-width: 600px) 100vw, 40vw"
+                 alt="Students gathering at a college event"
+                 width="900" height="600"
+                 fetchpriority="high" decoding="async">
+        </div>
+
+        <section class="page-width" id="events">
+            <div class="section-heading">
+                <div>
+                    <h2>Something for everyone</h2>
+                    <p>Discover the experiences waiting for you.</p>
+                </div>
+            </div>
+
+            <div class="event-grid">
+                <article class="event-card">
+                    <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=500&q=70"
+                         alt="Live music performance" width="500" height="330"
+                         loading="lazy" decoding="async">
+                    <div class="event-info">
+                        <div class="event-date">DAY 1 • 10:00 AM</div>
+                        <h3>Live Music</h3>
+                        <p>Enjoy student bands and energetic performances.</p>
+                    </div>
+                </article>
+
+                <article class="event-card">
+                    <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=500&q=70"
+                         alt="Creative stage and event lighting" width="500" height="330"
+                         loading="lazy" decoding="async">
+                    <div class="event-info">
+                        <div class="event-date">DAY 1 • 1:00 PM</div>
+                        <h3>Creative Stage</h3>
+                        <p>Dance, drama and talent from across campus.</p>
+                    </div>
+                </article>
+
+                <article class="event-card">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=70"
+                         alt="Students working together on technology" width="500" height="330"
+                         loading="lazy" decoding="async">
+                    <div class="event-info">
+                        <div class="event-date">DAY 2 • 9:30 AM</div>
+                        <h3>Tech Challenge</h3>
+                        <p>Build, experiment and solve exciting challenges.</p>
+                    </div>
+                </article>
+
+                <article class="event-card">
+                    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=500&q=70"
+                         alt="Art materials arranged for a creative workshop" width="500" height="330"
+                         loading="lazy" decoding="async">
+                    <div class="event-info">
+                        <div class="event-date">DAY 2 • 2:00 PM</div>
+                        <h3>Art Workshop</h3>
+                        <p>Make something original and share your creativity.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="page-width" id="schedule">
+            <div class="section-heading">
+                <div>
+                    <h2>Plan your visit</h2>
+                    <p>Keep the important details close at hand.</p>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-panel">
+                    <h3>Event Schedule</h3>
+                    <p><strong>Day 1:</strong> Opening ceremony, music and performances.</p>
+                    <p><strong>Day 2:</strong> Tech challenge, art workshop and closing show.</p>
+                </div>
+
+                <div class="detail-panel" id="visit">
+                    <h3>Venue & Entry</h3>
+                    <p><strong>Venue:</strong> College Main Campus</p>
+                    <p><strong>Entry:</strong> Student ID required at the gate.</p>
+                    <p><strong>Tip:</strong> Arrive early for popular events.</p>
+                </div>
+            </div>
+        </section>
+
+     
+    </main>
+<section class="extra-content">
+    <h2>Registration Details</h2>
+    <p>Join us for two days of fun, creativity and learning. 
+    Students can register for their favourite activities 
+    and participate in exciting competitions.</p>
+
+    <h2>Food & Refreshments</h2>
+    <p>Enjoy delicious snacks, beverages and food stalls 
+    available throughout the festival. Special food 
+    counters will be arranged for students and visitors.</p>
+
+    <h2>Important Guidelines</h2>
+    <ul>
+        <li>Carry your valid college ID card AND Follow rules amd guidelines properly.</li>
+        <li>Reach the venue before the event starts other entry will not be given or fine need to be paid.</li>
+        <li>Maintain cleanliness around the campus throw garbage in dustbin and make environment safe.</li>
+      
+    </ul>
+
+    <h2>Why You Should Attend</h2>
+    <p>Campus Fest is a wonderful opportunity to discover 
+    new talents, meet new people, learn new skills and 
+    create unforgettable memories with friends.</p>
+
+    <h2>Contact Information</h2>
+   
+  
+    <p><b>Email:</b> campusfest@example.com,abc@gmail.com,gom@gmail.com</p>
+    <p><b>Timings:</b> 9:00 AM to 5:00 PM</p>
+</section>
+    <footer>
+        Campus Fest 2026 • Celebrate creativity, community and campus life
+    </footer>
+</body>
+</html>
